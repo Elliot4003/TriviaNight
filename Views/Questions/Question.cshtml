@@ -8,7 +8,7 @@
 @model QuestionModel
 
 @{
-    List<string> answers = Model.IncorrectAnswers ?? [];
+    List<string> answers = Model.IncorrectAnswers;
     var difficulty = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(Model.Difficulty.ToLower());
     var score = Context.Session.Get<ScoreModel>("Score")?.Score;
     var questionCount = Context.Session.Get<QuestionsList>("Questions")?.Questions.Count;

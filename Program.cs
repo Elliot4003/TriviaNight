@@ -9,8 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddTransient<IApiRepository, ApiRepository>();
-builder.Services.AddSingleton<IPasswordHelper, PasswordHelper>();
+builder.Services.AddScoped<IApiRepository, ApiRepository>();
+builder.Services.AddScoped<IPasswordHelper, PasswordHelper>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddSession(options =>
 {
@@ -18,7 +18,13 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
-
+builder.Services.AddAuthentication("cookie")
+    .AddCookie("cookie", options =>
+    {
+        options.Cookie.Name = "TriviaNightSessionCookie";
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+    });
 builder.Services.AddDbContext<TriviaNightDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("TriviaNightDB"))
 );
@@ -38,6 +44,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.UseSession();

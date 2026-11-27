@@ -4,7 +4,8 @@ namespace TriviaNight.Interfaces;
 
 public interface IUserRepository
 {
-    Task AddUser(UserModel user);
-    Task<bool> Exists(string userName);
-    Task<UserModel?> GetUser(string userName);
+    Task AddUserAsync(UserModel user);
+    Task<bool> EmailExistsAsync(string email);
+    Task<bool> UsernameExistsAsync(string username);
+    Task<UserModel?> GetUserAsync(string email);
 }

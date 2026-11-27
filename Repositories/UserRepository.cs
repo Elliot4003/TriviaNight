@@ -13,20 +13,25 @@ public class UserRepository : IUserRepository
         _context = context;
     }
 
-    public async Task AddUser(UserModel user)
+    public async Task AddUserAsync(UserModel user)
     {
-        _context.Add(user);
+        await _context.AddAsync(user);
 
         await _context.SaveChangesAsync();
     }
 
-    public async Task<bool> Exists(string userName)
+    public async Task<bool> EmailExistsAsync(string email)
     {
-        return await _context.Users.AnyAsync(u => u.Username == userName);
+        return await _context.Users.AnyAsync(u => u.Email == email);
     }
 
-    public async Task<UserModel?> GetUser(string userName)
+    public async Task<bool> UsernameExistsAsync(string username)
     {
-        return await _context.Users.SingleOrDefaultAsync(u => u.Username == userName);
+        return await _context.Users.AnyAsync(u => u.Username == username);
+    }
+
+    public async Task<UserModel?> GetUserAsync(string email)
+    {
+        return await _context.Users.SingleOrDefaultAsync(u => u.Email == email);
     }
 }

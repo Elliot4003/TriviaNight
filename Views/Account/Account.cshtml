@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Account";
+}
+
+@model UserModel
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Mon Profil</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="#">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Adresse e-mail</label>
+                            <input type="email" class="form-control" id="email" name="email" value="@Model.Email" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Nom d'utilisateur</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="username" name="username" value="@Model.Username" readonly>
+                                <button class="btn btn-outline-secondary" type="button" id="editUsernameBtn" onclick="enableEditUsername()">
+                                    <i class="fas fa-pen"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-warning" onclick="window.location.href='#';">Modifier mon mot de passe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        function enableEditUsername() {
+            const usernameInput = document.getElementById("username");
+            const editBtn = document.getElementById("editUsernameBtn");
+
+            if (usernameInput.readOnly) {
+                usernameInput.readOnly = false;
+                usernameInput.focus();
+                editBtn.classList.add("btn-warning");
+                editBtn.classList.remove("btn-outline-secondary");
+            } else {
+                usernameInput.readOnly = true;
+                editBtn.classList.remove("btn-warning");
+                editBtn.classList.add("btn-outline-secondary");
+            }
+        }
+    </script>
+}
